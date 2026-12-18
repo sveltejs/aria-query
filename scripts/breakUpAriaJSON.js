@@ -1,7 +1,7 @@
-#!/usr/bin/env node --harmony
+#!/usr/bin/env node
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const baseDir = 'src/etc/roles';
 
@@ -20,8 +20,8 @@ function createCamelName (name) {
 }
 
 function createKeyName (key) {
-  if (key.includes('-')) {
-    return `'${key}'`;
+  if (!/^[A-Za-z_$][\w$]*$/.test(key)) {
+    return quote(key);
   } else {
     return key;
   }
@@ -93,7 +93,7 @@ function triageValue(value, depth = 0) {
       output = output.concat(stringifyBoolean(value, (depth + 1)));
       break;
     case 'string':
-      output = output.concat(`'${value}'`);
+      output = output.concat(quote(value));
       break;
     case 'number':
       output = output.concat(`${value}`);
@@ -104,16 +104,17 @@ function triageValue(value, depth = 0) {
   return output;
 }
 
-fs.readFile(path.join('scripts/roles.json'), {
-  encoding: 'utf8'
-}, (error, data) => {
-  if (error) {
-    console.error(error);
-    process.exit();
-  }
-  let aria = JSON.parse(data);
+function quote(value) {
+  return `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+}
 
-  function superClassWalker (klasses, stack = []) {
+{
+  const data = fs.readFileSync(path.join('scripts/roles.json'), 'utf8');
+  let aria = JSON.parse(data);
+  // aria is modified below, so inherited props are read from an untouched copy
+  const original = JSON.parse(data);
+
+  const superClassWalker = (klasses, stack = []) => {
     let output = [];
     for (let klass of klasses) {
       const newStack = stack.slice();
@@ -131,7 +132,7 @@ fs.readFile(path.join('scripts/roles.json'), {
       }
     }
     return output;
-  }
+  };
 
   // Get a map of superClasses
   const accumulatedSuperClasses = new Map([]);
@@ -142,6 +143,10 @@ fs.readFile(path.join('scripts/roles.json'), {
       const accumulation = superClassWalker(superClasses);
       accumulatedSuperClasses.set(name, accumulation);
     });
+
+  // Clear the output so that roles removed from the JSON lose their files. This
+  // runs after superClassWalker, so an unknown superclass leaves src untouched.
+  fs.rmSync(baseDir, { recursive: true, force: true });
 
   Object.keys(aria)
     .forEach((name) => {
@@ -154,10 +159,8 @@ fs.readFile(path.join('scripts/roles.json'), {
       aria[name]['baseConcepts'] = [];
 
       const file = [
-        '/**',
-        ' * @flow',
-        ' */',
-        `const ${camelName}: ARIARoleDefinition = {`,
+        "/** @type {import('../../../types.js').ARIARoleDefinition} */",
+        `const ${camelName} = {`,
         Object.keys(aria[name])
           .sort()
           .filter((prop) => {
@@ -169,7 +172,7 @@ fs.readFile(path.join('scripts/roles.json'), {
                 const cloned = superClasses.slice();
                 superClasses = [];
                 cloned.forEach(superClass => {
-                  aria[superClass]['props'].concat(aria[superClass]['requiredProps']).forEach(
+                  original[superClass]['props'].concat(original[superClass]['requiredProps']).forEach(
                     superProp => {
                       const name = (Array.isArray(superProp))
                         ? superProp[0]
@@ -239,6 +242,7 @@ fs.readFile(path.join('scripts/roles.json'), {
         '};',
         '',
         `export default ${camelName};`,
+        '',
       ];
       let subDir = '';
       if (aria[name].abstract) {
@@ -255,24 +259,20 @@ fs.readFile(path.join('scripts/roles.json'), {
         literalRequires.push(camelName);
       }
 
-      fs.mkdir(path.join(baseDir, subDir), function () {
-        fs.writeFile(
-          path.join(baseDir, subDir, `${camelName}.js`),
-          file.join('\n'),
-          {
-            encoding: 'utf8'
-          },
-          function (err) {
-            if (err) throw err;
-            console.log(`Created file ${baseDir}/${subDir}/${camelName}.js`);
-          });
-      });
+      fs.mkdirSync(path.join(baseDir, subDir), { recursive: true });
+      fs.writeFileSync(
+        path.join(baseDir, subDir, `${camelName}.js`),
+        file.join('\n'),
+        {
+          encoding: 'utf8'
+        });
+      console.log(`Created file ${baseDir}/${subDir}/${camelName}.js`);
   });
-});
+}
 
 function requiresMapper (roles, path, depth) {
   return roles.map(role => {
-    return `${constructIndent(depth)}import ${role[1]} from './${path}/${role[1]}';`;
+    return `${constructIndent(depth)}import ${role[1]} from './${path}/${role[1]}.js';`;
   }).join('\n');
 }
 
@@ -282,13 +282,8 @@ function requiresCombiner(roles, depth) {
   }).join(',\n');
 }
 
-fs.readFile(path.join('scripts/roles.json'), {
-  encoding: 'utf8'
-}, (error, data) => {
-  if (error) {
-    console.error(error);
-    process.exit();
-  }
+{
+  const data = fs.readFileSync(path.join('scripts/roles.json'), 'utf8');
 
   const literalRequires = [];
   const abstractRequires = [];
@@ -318,25 +313,20 @@ fs.readFile(path.join('scripts/roles.json'), {
       [dpubRequires, 'ariaDpubRoles', 'dpub'],
       [graphicsRequires, 'ariaGraphicsRoles', 'graphics'],
     ].forEach(requires => {
-      fs.writeFile(
+      fs.writeFileSync(
         path.join(baseDir, `${requires[1]}.js`),
-        '/**\n'
-        + ' * @flow\n'
-        + ' */\n'
-        + `${requiresMapper(requires[0], path.join(requires[2]), 0)}\n`
+        `${requiresMapper(requires[0], path.join(requires[2]), 0)}\n`
         + `\n`
-        + `const ${requires[1]}: RoleDefinitions = [\n`
+        + "/** @type {import('../../types.js').RoleDefinitions} */\n"
+        + `const ${requires[1]} = [\n`
         + `${requiresCombiner(requires[0], 1)}\n`
         + `];\n`
         + `\n`
-        + `export default ${requires[1]};`,
+        + `export default ${requires[1]};\n`,
         {
           encoding: 'ascii'
-        },
-        function (err) {
-          if (err) throw err;
-          console.log(`Created file ${baseDir}/${requires[1]}.js`);
         }
       );
+      console.log(`Created file ${baseDir}/${requires[1]}.js`);
     });
-});
+}
