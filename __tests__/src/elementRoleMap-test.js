@@ -1,6 +1,5 @@
 import test from 'tape';
 import deepEqual from 'deep-equal-json';
-import some from 'array.prototype.some';
 
 import elementRoleMap from '../../src/elementRoleMap.js';
 
@@ -139,17 +138,17 @@ test('elementRoleMap API', (t) => {
   testForEach(t, elementRoleMap, entriesList, predicate);
 
   t.test('get()', (st) => {
-    st.ok(some(
+    st.ok(
       elementRoleMap.get({
         attributes: [
           { constraints: ["set"], name: 'href' }
         ],
         name: 'a'
-      }),
+      }).some(
       x => x.indexOf('link') >= 0
     ));
 
-    st.ok(some(
+    st.ok(
       elementRoleMap.get({
         "attributes": [
           {
@@ -157,7 +156,7 @@ test('elementRoleMap API', (t) => {
             "value": "radio"
           }
         ], "name": "input"
-      }),
+      }).some(
       x => x.indexOf('radio') >= 0
     ));
 
