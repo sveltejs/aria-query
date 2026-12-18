@@ -231,6 +231,7 @@ const entriesList = [
 	['math', [{ name: 'math' }]],
 	['meter', [{ name: 'meter' }]],
 	['navigation', [{ name: 'nav' }]],
+	['none', [{ attributes: [{ name: 'alt', value: '' }], name: 'img' }]],
 	['option', [{ name: 'option' }]],
 	['paragraph', [{ name: 'p' }]],
 	['presentation', [{ attributes: [{ name: 'alt', value: '' }], name: 'img' }]],
