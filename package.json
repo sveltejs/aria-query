@@ -16,7 +16,7 @@
   "scripts": {
     "lint": "oxfmt --check . && eslint && pnpm change check",
     "format": "oxfmt .",
-    "types": "node node_modules/@typescript/native/bin/tsc && node node_modules/@typescript/native/bin/tsc -p scripts",
+    "types": "node node_modules/@typescript/native/bin/tsc && node node_modules/@typescript/native/bin/tsc -p scripts && node node_modules/@typescript/native/bin/tsc -p __tests__",
     "pretest": "pnpm lint && pnpm types",
     "tests-only": "vitest run",
     "test": "pnpm tests-only",
@@ -48,7 +48,7 @@
     "eslint-plugin-n": "^17.24.0",
     "eslint-plugin-svelte": "^3.24.1",
     "oxfmt": "^0.83.0",
-    "rollup": "^4.71.1",
+    "rollup": "^5.0.4",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"

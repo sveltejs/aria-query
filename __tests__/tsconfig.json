@@ -1,0 +1,9 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		// rollup's types use Buffer and Symbol.asyncDispose
+		"lib": ["es2022", "esnext.disposable", "dom", "dom.iterable"],
+		"types": ["node"]
+	},
+	"include": ["."]
+}
