@@ -20,7 +20,6 @@
     "tests-only": "tape --strict '__tests__/**/*.js'",
     "test": "pnpm tests-only",
     "posttest": "pnpm audit --prod",
-    "output_as_hack": "node ./scripts/output_as_hack.js",
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish"
   },
