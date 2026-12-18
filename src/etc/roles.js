@@ -2681,15 +2681,38 @@ const roles = [
     accessibleNameRequired: false,
     baseConcepts: [],
     childrenPresentational: false,
-    nameFrom: [],
-    prohibitedProps: [],
+    nameFrom: [
+      'prohibited',
+    ],
+    prohibitedProps: [
+      'aria-label',
+      'aria-labelledby',
+    ],
     props: {},
-    relatedConcepts: [],
+    relatedConcepts: [
+      {
+        concept: {
+          attributes: [
+            {
+              name: 'alt',
+              value: '',
+            },
+          ],
+          name: 'img',
+        },
+        module: 'HTML',
+      },
+    ],
     requireContextRole: [],
     requiredContextRole: [],
     requiredOwnedElements: [],
     requiredProps: {},
-    superClass: [],
+    superClass: [
+      [
+        'roletype',
+        'structure',
+      ],
+    ],
   }],
   ['note', {
     abstract: false,
@@ -5568,7 +5591,9 @@ const roles = [
     requiredProps: {},
     superClass: [
       [
-        'none',
+        'roletype',
+        'structure',
+        'section',
       ],
     ],
   }],

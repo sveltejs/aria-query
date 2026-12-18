@@ -214,7 +214,7 @@ const entriesList = [
 	[{ name: 'nav' }, ['navigation']],
 	[{ name: 'option' }, ['option']],
 	[{ name: 'p' }, ['paragraph']],
-	[{ attributes: [{ name: 'alt', value: '' }], name: 'img' }, ['presentation']],
+	[{ attributes: [{ name: 'alt', value: '' }], name: 'img' }, ['none', 'presentation']],
 	[{ name: 'progress' }, ['progressbar']],
 	[{ attributes: [{ name: 'type', value: 'radio' }], name: 'input' }, ['radio']],
 	[{ attributes: [{ constraints: ['set'], name: 'aria-label' }], name: 'section' }, ['region']],
