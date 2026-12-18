@@ -1,0 +1,6 @@
+"@sveltejs/aria-query@1.0.0":
+  dir: ""
+  intents:
+    - esm-only
+    - fork-from-aria-query
+    - form-role
