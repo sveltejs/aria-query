@@ -60,7 +60,7 @@
     "object.values": "^1.2.0",
     "rimraf": "^2.7.1",
     "tape": "^5.9.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "browserslist": [
     ">0.2%",
