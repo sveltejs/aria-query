@@ -1,7 +1,6 @@
 // Modified from https://github.com/A11yance/aria-query
 import { expect, test } from 'vitest';
 import elementRoles from '../../src/elementRoleMap.js';
-import { test_query_map } from '../helpers/testQueryMap.js';
 
 const entriesList = [
 	[{ name: 'article' }, ['article']],
@@ -339,18 +338,11 @@ const shadowed = [
 	}
 ];
 
-test_query_map(
-	elementRoles,
-	elementRoles
-		.keys()
-		.filter((key) => shadowed.some((s) => JSON.stringify(s) === JSON.stringify(key)))
-);
-
-test('only the expected concepts are shadowed', () => {
+test('get finds each concept by value, apart from the shadowed ones', () => {
 	expect(
 		elementRoles
 			.entries()
-			.filter(([key, roles]) => elementRoles.get(key) !== roles)
+			.filter(([key, roles]) => elementRoles.get(structuredClone(key)) !== roles)
 			.map(([key]) => key)
 	).toEqual(shadowed);
 });

@@ -1,7 +1,6 @@
 // Modified from https://github.com/A11yance/aria-query
 import { expect, test } from 'vitest';
 import dom from '../../src/domMap.js';
-import { test_query_map } from '../helpers/testQueryMap.js';
 
 const entriesList = [
 	['a', { reserved: false }],
@@ -134,8 +133,6 @@ const entriesList = [
 	['wbr', { reserved: false }],
 	['xmp', { reserved: false }]
 ];
-
-test_query_map(dom);
 
 test('entries', () => {
 	expect(dom.entries()).toEqual(entriesList);

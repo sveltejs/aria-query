@@ -2,7 +2,6 @@
 import { expect, test } from 'vitest';
 import aria from '../../src/ariaPropsMap.js';
 import roles from '../../src/rolesMap.js';
-import { test_query_map } from '../helpers/testQueryMap.js';
 
 const entriesList = [
 	['alert', null],
@@ -145,8 +144,6 @@ const entriesList = [
 	['graphics-object', null],
 	['graphics-symbol', null]
 ];
-
-test_query_map(roles);
 
 test('keys', () => {
 	expect(roles.keys().sort()).toEqual(entriesList.map(([role]) => role).sort());

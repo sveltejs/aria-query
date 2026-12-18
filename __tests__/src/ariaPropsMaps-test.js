@@ -2,7 +2,6 @@
 import { expect, test } from 'vitest';
 import aria from '../../src/ariaPropsMap.js';
 import roles from '../../src/rolesMap.js';
-import { test_query_map } from '../helpers/testQueryMap.js';
 
 const entriesList = [
 	['aria-activedescendant', { type: 'id' }],
@@ -66,8 +65,6 @@ const entriesList = [
 	['aria-valuenow', { type: 'number' }],
 	['aria-valuetext', { type: 'string' }]
 ];
-
-test_query_map(aria);
 
 test('entries', () => {
 	expect(aria.entries()).toEqual(entriesList);

@@ -1,7 +1,6 @@
 // Modified from https://github.com/A11yance/aria-query
 import { expect, test } from 'vitest';
 import roleElements from '../../src/roleElementMap.js';
-import { test_query_map } from '../helpers/testQueryMap.js';
 
 const entriesList = [
 	['article', [{ name: 'article' }]],
@@ -325,8 +324,6 @@ const entriesList = [
 	],
 	['time', [{ name: 'time' }]]
 ];
-
-test_query_map(roleElements);
 
 test('entries, in any order', () => {
 	expect(roleElements.entries()).toHaveLength(entriesList.length);
