@@ -2,6 +2,10 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	test: {
-		include: ['__tests__/src/*-test.js']
+		include: ['__tests__/src/*-test.js'],
+		typecheck: {
+			enabled: true,
+			include: ['__tests__/types/*.ts']
+		}
 	}
 });
