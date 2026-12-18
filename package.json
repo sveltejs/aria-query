@@ -20,7 +20,7 @@
     "tests-only": "vitest run",
     "test": "pnpm tests-only",
     "changeset:version": "node .changeset/links.js && pnpm version -r --no-git-checks && node .changeset/verify.js",
-    "changeset:publish": "pnpm publish -r --access public --no-git-checks --report-summary; status=$?; jq -c '.publishedPackages[] | {type: \"git-tag\", packageName: .name, tag: \"v\\(.version)\"}' pnpm-publish-summary.json >> \"$CHANGESETS_OUTPUT\" && exit $status"
+    "changeset:publish": "pnpm publish -r --access public --no-git-checks --report-summary; status=$?; jq -c '.publishedPackages[] | {type: \"git-tag\", packageName: .name, tag: \"\\(.name)@\\(.version)\"}' pnpm-publish-summary.json >> \"$CHANGESETS_OUTPUT\" && exit $status"
   },
   "repository": {
     "type": "git",
