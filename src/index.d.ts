@@ -1,12 +1,12 @@
 import type {
-  ARIAProperty,
-  ARIAPropertyDefinition,
-  ARIARoleDefinition,
-  ARIARoleDefinitionKey,
-  ARIARoleRelationConcept,
-  DOMDefinition,
-  QueryMap,
-  TAriaQueryHTMLElement,
+	ARIAProperty,
+	ARIAPropertyDefinition,
+	ARIARoleDefinition,
+	ARIARoleDefinitionKey,
+	ARIARoleRelationConcept,
+	DOMDefinition,
+	QueryMap,
+	TAriaQueryHTMLElement
 } from './types.js';
 
 export type * from './types.js';
