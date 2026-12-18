@@ -114,14 +114,7 @@ const entriesList = [
 	['document', [{ name: 'html' }]],
 	['emphasis', [{ name: 'em' }]],
 	['figure', [{ name: 'figure' }]],
-	[
-		'form',
-		[
-			{ attributes: [{ constraints: ['set'], name: 'aria-label' }], name: 'form' },
-			{ attributes: [{ constraints: ['set'], name: 'aria-labelledby' }], name: 'form' },
-			{ attributes: [{ constraints: ['set'], name: 'name' }], name: 'form' }
-		]
-	],
+	['form', [{ name: 'form' }]],
 	[
 		'generic',
 		[
