@@ -1,5 +1,6 @@
 {
 	"all": true,
+	"include": ["src/**/*.js"],
 	"check-coverage": false,
 	"reporter": ["text-summary", "text", "html", "json"],
 	"lines": 86,
@@ -8,7 +9,6 @@
 	"branches": 76.06,
 	"exclude": [
 		"coverage",
-		"__tests-built__",
 		"test",
 		"scripts"
 	]

@@ -1,7 +1,9 @@
 #!/usr/bin/env node --harmony
 
-var program = require('commander');
-var info = require('../package.json');
+import { program } from 'commander';
+import fs from 'fs';
+
+const info = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 program
   .version(info.version)
@@ -12,22 +14,24 @@ program
   .option('--roles', 'output roles')
   .parse(process.argv);
 
+const options = program.opts();
+
 const output = Object.create(null);
 
-if (program.ariaprops) {
-  output['ariaprops'] = require('../src/ariaPropsMap.js').default;
+if (options.ariaprops) {
+  output['ariaprops'] = (await import('../src/ariaPropsMap.js')).default;
 }
-if (program.dom) {
-  output['dom'] = require('../src/domMap.js').default;
+if (options.dom) {
+  output['dom'] = (await import('../src/domMap.js')).default;
 }
-if (program.elementrole) {
-  output['elementrole'] = require('../src/elementRoleMap.js').default;
+if (options.elementrole) {
+  output['elementrole'] = (await import('../src/elementRoleMap.js')).default;
 }
-if (program.roleelement) {
-  output['roleelement'] = require('../src/roleElementMap.js').default;
+if (options.roleelement) {
+  output['roleelement'] = (await import('../src/roleElementMap.js')).default;
 }
-if (program.roles) {
-  output['roles'] = require('../src/rolesMap.js').default;
+if (options.roles) {
+  output['roles'] = (await import('../src/rolesMap.js')).default;
 }
 
 function getTypeof(value) {
