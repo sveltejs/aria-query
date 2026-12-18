@@ -1,0 +1,173 @@
+// Modified from https://github.com/A11yance/aria-query
+import { expect, test } from 'vitest';
+import aria from '../src/ariaPropsMap.js';
+import roles from '../src/rolesMap.js';
+import { test_query_map } from './helpers.js';
+
+test_query_map(roles);
+
+test('keys', () => {
+	expect(roles.keys().sort()).toEqual([
+		'alert',
+		'alertdialog',
+		'application',
+		'article',
+		'banner',
+		'blockquote',
+		'button',
+		'caption',
+		'cell',
+		'checkbox',
+		'code',
+		'columnheader',
+		'combobox',
+		'command',
+		'complementary',
+		'composite',
+		'contentinfo',
+		'definition',
+		'deletion',
+		'dialog',
+		'directory',
+		'doc-abstract',
+		'doc-acknowledgments',
+		'doc-afterword',
+		'doc-appendix',
+		'doc-backlink',
+		'doc-biblioentry',
+		'doc-bibliography',
+		'doc-biblioref',
+		'doc-chapter',
+		'doc-colophon',
+		'doc-conclusion',
+		'doc-cover',
+		'doc-credit',
+		'doc-credits',
+		'doc-dedication',
+		'doc-endnote',
+		'doc-endnotes',
+		'doc-epigraph',
+		'doc-epilogue',
+		'doc-errata',
+		'doc-example',
+		'doc-footnote',
+		'doc-foreword',
+		'doc-glossary',
+		'doc-glossref',
+		'doc-index',
+		'doc-introduction',
+		'doc-noteref',
+		'doc-notice',
+		'doc-pagebreak',
+		'doc-pagefooter',
+		'doc-pageheader',
+		'doc-pagelist',
+		'doc-part',
+		'doc-preface',
+		'doc-prologue',
+		'doc-pullquote',
+		'doc-qna',
+		'doc-subtitle',
+		'doc-tip',
+		'doc-toc',
+		'document',
+		'emphasis',
+		'feed',
+		'figure',
+		'form',
+		'generic',
+		'graphics-document',
+		'graphics-object',
+		'graphics-symbol',
+		'grid',
+		'gridcell',
+		'group',
+		'heading',
+		'img',
+		'input',
+		'insertion',
+		'landmark',
+		'link',
+		'list',
+		'listbox',
+		'listitem',
+		'log',
+		'main',
+		'mark',
+		'marquee',
+		'math',
+		'menu',
+		'menubar',
+		'menuitem',
+		'menuitemcheckbox',
+		'menuitemradio',
+		'meter',
+		'navigation',
+		'none',
+		'note',
+		'option',
+		'paragraph',
+		'presentation',
+		'progressbar',
+		'radio',
+		'radiogroup',
+		'range',
+		'region',
+		'roletype',
+		'row',
+		'rowgroup',
+		'rowheader',
+		'scrollbar',
+		'search',
+		'searchbox',
+		'section',
+		'sectionhead',
+		'select',
+		'separator',
+		'slider',
+		'spinbutton',
+		'status',
+		'strong',
+		'structure',
+		'subscript',
+		'superscript',
+		'switch',
+		'tab',
+		'table',
+		'tablist',
+		'tabpanel',
+		'term',
+		'textbox',
+		'time',
+		'timer',
+		'toolbar',
+		'tooltip',
+		'tree',
+		'treegrid',
+		'treeitem',
+		'widget',
+		'window'
+	]);
+});
+
+test('unknown roles', () => {
+	// @ts-expect-error not an ARIA role
+	expect(roles.get('fake role')).toBeUndefined();
+	// @ts-expect-error not an ARIA role
+	expect(roles.has('fake role')).toBe(false);
+});
+
+test('every prop is an ARIA prop', () => {
+	for (const [role, definition] of roles) {
+		expect(
+			Object.keys(definition.props).filter((prop) => !aria.has(/** @type {any} */ (prop))),
+			role
+		).toEqual([]);
+	}
+});
+
+test('doc-abstract has aria-details and not the removed aria-describedat', () => {
+	const props = roles.get('doc-abstract')?.props;
+	expect(props).not.toHaveProperty('aria-describedat');
+	expect(props).toHaveProperty('aria-details', null);
+});
