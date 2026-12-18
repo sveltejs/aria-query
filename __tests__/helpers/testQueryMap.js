@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
  * Checks that every way of reading a map gives the same entries, and that
  * `get` and `has` find each key, even through an equal copy of it.
  * @template K, V
- * @param {import('../src/types.js').QueryMap<K, V>} map
+ * @param {import('../../src/types.js').QueryMap<K, V>} map
  * @param {K[]} [shadowed] keys that `get` matches to an earlier entry instead
  */
 export function test_query_map(map, shadowed = []) {
