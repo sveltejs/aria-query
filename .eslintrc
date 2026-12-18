@@ -11,8 +11,7 @@
   },
   "ignorePatterns": [
     "node_modules/",
-    "reports/",
-    "coverage/"
+    "reports/"
   ],
   "overrides": [
     {
