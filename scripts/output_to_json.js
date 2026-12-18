@@ -2,6 +2,7 @@
 
 // Modified from https://github.com/A11yance/aria-query
 
+import process from 'node:process';
 import { program } from 'commander';
 
 program
@@ -26,7 +27,7 @@ if (options.dom) {
 if (options.elementrole) {
 	const elementRole = [...(await import('../src/elementRoleMap.js')).default];
 	const elementRoleConverted = [];
-	for (let [key, value] of elementRole) {
+	for (const [key, value] of elementRole) {
 		elementRoleConverted.push([key, [...value]]);
 	}
 	output['elementrole'] = elementRoleConverted;
@@ -34,7 +35,7 @@ if (options.elementrole) {
 if (options.roleelement) {
 	const roleElement = [...(await import('../src/roleElementMap.js')).default];
 	const roleElementConverted = Object.create(null);
-	for (let [key, value] of roleElement) {
+	for (const [key, value] of roleElement) {
 		roleElementConverted[key] = [...value];
 	}
 	output['roleelement'] = roleElementConverted;

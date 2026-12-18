@@ -167,20 +167,20 @@ export type ARIARoleDefinition = {
 	abstract: boolean;
 	accessibleNameRequired: boolean;
 	/* The concepts in related domains that inform behavior mappings. */
-	baseConcepts: Array<ARIARoleRelation>;
+	baseConcepts: ARIARoleRelation[];
 	/* Child presentational roles strip child nodes of roles and flatten the
 	 * content to text. */
 	childrenPresentational: boolean;
-	nameFrom?: Array<ARIANameFromSources>;
+	nameFrom?: ARIANameFromSources[];
 	/* aria-* properties and states disallowed on this role. */
 	prohibitedProps: Array<keyof ARIAPropertyMap>;
 	/* aria-* properties and states allowed on this role. */
 	props: ARIAPropertyMap;
 	/* The concepts in related domains that inform behavior mappings. */
-	relatedConcepts: Array<ARIARoleRelation>;
-	requireContextRole?: Array<ARIARole>;
-	requiredContextRole?: Array<ARIARole>;
-	requiredOwnedElements?: Array<Array<string>>;
+	relatedConcepts: ARIARoleRelation[];
+	requireContextRole?: ARIARole[];
+	requiredContextRole?: ARIARole[];
+	requiredOwnedElements?: string[][];
 	/* aria-* properties and states required on this role. */
 	requiredProps: ARIAPropertyMap;
 	/* An array or super class "stacks." Each stack contains a LIFO list of
@@ -191,7 +191,7 @@ export type ARIARoleDefinition = {
 };
 
 export type RoleDefinitionTuple = [ARIARoleDefinitionKey, ARIARoleDefinition];
-export type RoleDefinitions = Array<RoleDefinitionTuple>;
+export type RoleDefinitions = RoleDefinitionTuple[];
 
 export type ARIAState =
 	| 'aria-busy'
@@ -340,7 +340,7 @@ export type ARIARoleRelation = {
  * and ARIA to name a few. */
 export type ARIARoleRelationConcept = {
 	name: string;
-	attributes?: Array<ARIARoleRelationConceptAttribute>;
+	attributes?: ARIARoleRelationConceptAttribute[];
 	// These constraints are drawn from the mapping between ARIA and HTML:
 	// https://www.w3.org/TR/html-aria
 	constraints?: Array<
@@ -505,13 +505,13 @@ export type TAriaQueryHTMLElement =
 	| 'wbr'
 	| 'xmp';
 export type ARIAPropertyDefinitionTuple = [ARIAProperty, ARIAPropertyDefinition];
-export type ARIAPropertyDefinitions = Array<ARIAPropertyDefinitionTuple>;
+export type ARIAPropertyDefinitions = ARIAPropertyDefinitionTuple[];
 
 export type DOMDefinition = {
 	reserved: boolean;
 };
 export type DOMDefinitionTuple = [TAriaQueryHTMLElement, DOMDefinition];
-export type DOMDefinitions = Array<DOMDefinitionTuple>;
+export type DOMDefinitions = DOMDefinitionTuple[];
 
 /**
  * A `Map`-like collection. Unlike a `Map`, `entries`, `keys` and `values`
@@ -522,7 +522,7 @@ export interface QueryMap<K, V> {
 	forEach(fn: (value: V, key: K, entries: Array<[K, V]>) => void, thisArg?: any): void;
 	get(key: K): V | undefined;
 	has(key: K): boolean;
-	keys(): Array<K>;
-	values(): Array<V>;
+	keys(): K[];
+	values(): V[];
 	[Symbol.iterator](): Iterator<[K, V]>;
 }
